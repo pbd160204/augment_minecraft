@@ -2,15 +2,21 @@ gamerule minecraft:keep_inventory true
 gamerule minecraft:immediate_respawn true
 gamerule minecraft:players_sleeping_percentage 100
 gamerule minecraft:random_tick_speed 3
+gamerule minecraft:show_death_messages false
+gamerule minecraft:show_advancement_messages false
 scoreboard players set #state ag_math 0
 scoreboard players set #pause ag_math 0
 scoreboard players set #timer ag_math 0
+scoreboard players set #encounter ag_math 0
+scoreboard players set #gatherduration ag_math 54000
+scoreboard players set #supplyremaining ag_math 0
 scoreboard players set #xpcycle ag_math 0
 scoreboard players set #bnext ag_math 6000
 scoreboard players set #bprog ag_math 0
 scoreboard players set #bcool ag_math 0
 scoreboard players set #deathmatch ag_math 0
 scoreboard players set #dmnext ag_math 0
+schedule clear augment:game/spawn_supply_retry
 scoreboard players set #supplystopped ag_math 0
 scoreboard players set #glowstart ag_math 0
 bossbar set augment:gather_time visible false

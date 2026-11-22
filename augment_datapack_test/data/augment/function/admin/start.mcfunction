@@ -5,6 +5,8 @@ execute unless score #arena_ready ag_math matches 1.. run return fail
 advancement revoke @a everything
 execute in minecraft:overworld run time set 0
 function augment:game/cleanup_supplies
+schedule clear augment:game/spawn_supply_retry
+scoreboard players set #supplyremaining ag_math 0
 execute as @a run function augment:player/reset_for_match
 team add augment_gather
 team modify augment_gather friendlyFire false
@@ -48,6 +50,7 @@ scoreboard players set #timer ag_math 0
 scoreboard players set #xpcycle ag_math 0
 scoreboard players set #xpamount ag_math 55
 scoreboard players set #bsize ag_math 1000
+function augment:game/encounter/choose
 scoreboard players set #bnext ag_math 6000
 scoreboard players set #bprog ag_math 0
 scoreboard players set #bcool ag_math 0
@@ -61,6 +64,8 @@ scoreboard players operation #btarget_z ag_math = #bz ag_math
 scoreboard players operation #bstart_size ag_math = #bsize ag_math
 scoreboard players operation #btarget_size ag_math = #bsize ag_math
 function augment:game/interpolate_border
+execute if score #encounter ag_math matches 2 run bossbar set augment:gather_time max 36000
+execute unless score #encounter ag_math matches 2 run bossbar set augment:gather_time max 54000
 gamerule minecraft:keep_inventory true
 gamerule minecraft:players_sleeping_percentage 100
 gamerule minecraft:random_tick_speed 90
@@ -69,11 +74,15 @@ effect clear @a minecraft:mining_fatigue
 effect clear @a minecraft:weakness
 function augment:game/send_all_to_arena
 function augment:game/spread_players
+execute if score #encounter ag_math matches 4 as @a[scores={ag_alive=1}] run function augment:game/encounter/apply_uniform
 gamerule minecraft:immediate_respawn true
 kill @a[scores={ag_alive=1}]
 execute as @a[scores={ag_alive=1}] run scoreboard players operation @s ag_dseen = @s ag_deaths
 execute as @a[scores={ag_alive=1}] run function augment:shop/give_remote
 execute as @a[scores={ag_alive=1}] run function augment:augment/give_list_remote
 execute as @a[scores={ag_alive=1}] run function augment:augment/give_menu_remote
+execute as @a[scores={ag_alive=1}] run function augment:game/encounter/give_card
+function augment:game/encounter/announce
 function augment:game/grant_xp_cycle
-tellraw @a [{"text":"[Augment] ","color":"gold"},{"text":"경기가 시작되었습니다. 45분 동안 자원 수집 후 PvP가 활성화됩니다.","color":"green"}]
+execute if score #encounter ag_math matches 2 run tellraw @a [{"text":"[Augment] ","color":"gold"},{"text":"경기가 시작되었습니다. 30분 동안 자원 수집 후 PvP가 활성화됩니다.","color":"green"}]
+execute unless score #encounter ag_math matches 2 run tellraw @a [{"text":"[Augment] ","color":"gold"},{"text":"경기가 시작되었습니다. 45분 동안 자원 수집 후 PvP가 활성화됩니다.","color":"green"}]

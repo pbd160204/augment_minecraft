@@ -1,0 +1,2 @@
+gamerule minecraft:show_death_messages true
+gamerule minecraft:show_advancement_messages true

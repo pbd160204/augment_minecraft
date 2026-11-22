@@ -12,4 +12,6 @@ execute store result storage augment:runtime supply.range int 1 run scoreboard p
 execute store result storage augment:runtime supply.span int 1 run scoreboard players get #supplyspan ag_math
 execute store result storage augment:runtime supply.x int 1 run scoreboard players get #bx ag_math
 execute store result storage augment:runtime supply.z int 1 run scoreboard players get #bz ag_math
+scoreboard players set #supplyremaining ag_math 1
+execute if score #encounter ag_math matches 6 run scoreboard players set #supplyremaining ag_math 2
 function augment:game/spawn_supply_attempt

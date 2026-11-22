@@ -166,6 +166,9 @@ scoreboard players set #five ag_math 5
 scoreboard players set #thirty ag_math 300
 
 scoreboard players set #xpamount ag_math 55
+scoreboard players add #encounter ag_math 0
+execute unless score #gatherduration ag_math matches 1.. run scoreboard players set #gatherduration ag_math 54000
+scoreboard players add #supplyremaining ag_math 0
 scoreboard players set #xpmult ag_math 115
 scoreboard players set #hundred ag_math 100
 scoreboard players set #forty ag_math 40

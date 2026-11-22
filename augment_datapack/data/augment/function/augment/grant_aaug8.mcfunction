@@ -6,4 +6,4 @@ tellraw @s [{"text":"[Augment] ","color":"gold"},{"text":"불공정계약 획득
 function augment:augment/contract_bonus_quest
 function augment:quest/refresh_completed_count
 execute if score @s ag_questdone matches 2.. run function augment:quest/complete_unfair_contract
-function augment:augment/finalize_adv_choice
+function augment:augment/finish_aaug_grant
