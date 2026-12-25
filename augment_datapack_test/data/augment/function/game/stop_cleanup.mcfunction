@@ -31,6 +31,7 @@ execute in minecraft:overworld run worldborder set 59999968
 kill @e[type=minecraft:creeper,tag=augment.bomb_charge_creeper]
 kill @e[type=minecraft:wolf,tag=augment.jungle_pet]
 function augment:game/cleanup_supplies
+function augment:field_cache/stop
 execute as @a run function augment:player/reset_after_match
 clear @a
 effect clear @a

@@ -1,0 +1,141 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "value": "augment:field_cache/rewards_initial"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": 7
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "마법 부여권",
+                "color": "light_purple",
+                "italic": false
+              },
+              "minecraft:item_model": "minecraft:enchanting_table",
+              "minecraft:lore": [
+                {
+                  "text": "왼손의 인챈트되지 않은 아이템에 30레벨 인챈트 부여",
+                  "color": "aqua",
+                  "italic": false
+                }
+              ],
+              "minecraft:custom_data": {
+                "augment": {
+                  "tool": "enchant_ticket"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:fishing_rod",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:damage": 52,
+              "minecraft:enchantments": {
+                "minecraft:lure": 3,
+                "minecraft:luck_of_the_sea": 3
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "진짜 투명화",
+                "color": "aqua",
+                "italic": false
+              },
+              "minecraft:item_model": "minecraft:potion",
+              "minecraft:lore": [
+                {
+                  "text": "오른손에 들고 우클릭",
+                  "color": "gray",
+                  "italic": false
+                }
+              ],
+              "minecraft:custom_data": {
+                "augment": {
+                  "tool": "true_invisibility",
+                  "supply_item": "true_invisibility"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:snowball",
+          "modifier": {
+            "type": "minecraft:set_components",
+            "components": {
+              "minecraft:custom_name": {
+                "text": "인챈트 리롤러",
+                "color": "aqua",
+                "italic": false
+              },
+              "minecraft:item_model": "minecraft:compass",
+              "minecraft:lore": [
+                {
+                  "text": "왼손에 대상 아이템을 들고 우클릭",
+                  "color": "gray",
+                  "italic": false
+                },
+                {
+                  "text": "인챈트된 아이템만 재설정 가능",
+                  "color": "red",
+                  "italic": false
+                }
+              ],
+              "minecraft:custom_data": {
+                "augment": {
+                  "tool": "enchant_reroller",
+                  "supply_item": "enchant_reroller"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "minecraft:loot_table",
+          "value": "augment:field_cache/legendary"
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

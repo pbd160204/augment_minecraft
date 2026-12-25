@@ -1,2 +1,2 @@
-execute as @e[type=minecraft:marker,tag=augment.supply_marker] at @s if entity @e[type=minecraft:warden,tag=augment.supply_warden,distance=..5,limit=1] run function augment:game/maintain_supply_beacon
-execute as @e[type=minecraft:marker,tag=augment.supply_marker] at @s unless entity @e[type=minecraft:warden,tag=augment.supply_warden,distance=..5,limit=1] run function augment:game/complete_supply
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=augment.supply_tracker,limit=64] run function augment:game/update_supply_tracker
+execute in minecraft:overworld as @e[type=minecraft:marker,tag=augment.supply_marker,limit=64] at @s run function augment:game/check_supply_marker

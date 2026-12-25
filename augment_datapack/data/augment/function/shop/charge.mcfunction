@@ -1,5 +1,7 @@
 scoreboard players set #paid ag_math 0
 execute if score @s ag_farmshop matches 1.. if score @s ag_catmine matches 3.. run function augment:shop/apply_mining_discount
+execute if score @s ag_farmshop matches 1.. run scoreboard players add #price ag_math 1
+execute if score @s ag_farmshop matches 1.. run scoreboard players operation #price ag_math /= #two ag_math
 execute if score @s ag_farmshop matches 1.. run function augment:shop/charge_fertilizer
 execute if score @s ag_farmshop matches 1.. run return fail
 execute if score @s ag_catmine matches 3.. run function augment:shop/apply_mining_discount

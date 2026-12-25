@@ -64,8 +64,7 @@ scoreboard players operation #btarget_z ag_math = #bz ag_math
 scoreboard players operation #bstart_size ag_math = #bsize ag_math
 scoreboard players operation #btarget_size ag_math = #bsize ag_math
 function augment:game/interpolate_border
-execute if score #encounter ag_math matches 2 run bossbar set augment:gather_time max 36000
-execute unless score #encounter ag_math matches 2 run bossbar set augment:gather_time max 54000
+execute store result bossbar augment:gather_time max run scoreboard players get #gatherduration ag_math
 gamerule minecraft:keep_inventory true
 gamerule minecraft:players_sleeping_percentage 100
 gamerule minecraft:random_tick_speed 90
@@ -74,6 +73,7 @@ effect clear @a minecraft:mining_fatigue
 effect clear @a minecraft:weakness
 function augment:game/send_all_to_arena
 function augment:game/spread_players
+function augment:field_cache/start
 execute if score #encounter ag_math matches 4 as @a[scores={ag_alive=1}] run function augment:game/encounter/apply_uniform
 gamerule minecraft:immediate_respawn true
 kill @a[scores={ag_alive=1}]
@@ -84,5 +84,6 @@ execute as @a[scores={ag_alive=1}] run function augment:augment/give_menu_remote
 execute as @a[scores={ag_alive=1}] run function augment:game/encounter/give_card
 function augment:game/encounter/announce
 function augment:game/grant_xp_cycle
-execute if score #encounter ag_math matches 2 run tellraw @a [{"text":"[Augment] ","color":"gold"},{"text":"경기가 시작되었습니다. 30분 동안 자원 수집 후 PvP가 활성화됩니다.","color":"green"}]
-execute unless score #encounter ag_math matches 2 run tellraw @a [{"text":"[Augment] ","color":"gold"},{"text":"경기가 시작되었습니다. 45분 동안 자원 수집 후 PvP가 활성화됩니다.","color":"green"}]
+scoreboard players operation #gather_minutes ag_math = #gatherduration ag_math
+scoreboard players operation #gather_minutes ag_math /= #twelvehundred ag_math
+tellraw @a [{"text":"[Augment] ","color":"gold"},{"text":"경기가 시작되었습니다. ","color":"green"},{"score":{"name":"#gather_minutes","objective":"ag_math"},"color":"green"},{"text":"분 동안 자원 수집 후 PvP가 활성화됩니다.","color":"green"}]

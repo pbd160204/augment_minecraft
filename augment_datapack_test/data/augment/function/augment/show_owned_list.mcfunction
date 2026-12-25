@@ -24,7 +24,7 @@ execute if score @s ag_aug22 matches 1.. run tellraw @s {"text":"[연금술] 연
 execute if score @s ag_aug23 matches 1.. run tellraw @s {"text":"[연금술] 연금술 II","color":"#FF8C00","hover_event":{"action":"show_text","value":"무작위 고급 증강을 한 개 획득합니다.\n성장 계열 고급 증강을 획득할 확률이 높습니다. (50%)"}}
 execute if score @s ag_aug24 matches 1.. run tellraw @s {"text":"[연금술] 연금술 III","color":"#FF8C00","hover_event":{"action":"show_text","value":"무작위 고급 증강을 한 개 획득합니다.\n마법사 계열 고급 증강을 획득할 확률이 높습니다. (50%)"}}
 execute if score @s ag_aug25 matches 1.. run tellraw @s {"text":"[채굴] 성급함","color":"aqua","hover_event":{"action":"show_text","value":"영구적인 성급함 II 효과를 획득합니다."}}
-execute if score @s ag_aug26 matches 1.. run tellraw @s {"text":"[채굴] 가공 전문가","color":"aqua","hover_event":{"action":"show_text","value":"행운 II가 부여된 다이아몬드 곡괭이를 획득합니다."}}
+execute if score @s ag_aug26 matches 1.. run tellraw @s {"text":"[채굴] 가공 전문가","color":"aqua","hover_event":{"action":"show_text","value":"행운 II가 부여된 철 곡괭이를 획득합니다."}}
 execute if score @s ag_aaug9 matches 1.. run tellraw @s {"text":"[고급 채굴] 돌도 씹어 먹을 나이","color":"aqua","hover_event":{"action":"show_text","value":"Y좌표가 0 이하일 때 지속적으로 포화 효과와 성급함 I 효과를 획득합니다."}}
 execute if score @s ag_aaug1 matches 1.. run tellraw @s {"text":"[고급] 원코","color":"yellow","hover_event":{"action":"show_text","value":"PvP 단계 사망 시 1회 인벤토리를 유지한 채 즉시 부활합니다. 부활 후 최대 체력은 보유 효과를 포함한 기존 최대 체력의 절반이며, 15초 투명화·10초 신속 I을 얻고 경기장 안의 무작위 위치로 이동합니다."}}
 execute if score @s ag_aaug2 matches 1.. run tellraw @s {"text":"[고급] 박사 과정","color":"green","hover_event":{"action":"show_text","value":"모든 경험치를 45% 더 많이 획득하지만 허기 I 효과를 받습니다."}}
@@ -35,10 +35,10 @@ execute if score @s ag_aaug6 matches 1.. run tellraw @s {"text":"[고급] 30세 
 execute if score @s ag_aaug7 matches 1.. run tellraw @s {"text":"[고급] 성급함 IV","color":"aqua","hover_event":{"action":"show_text","value":"상점에서 다이아몬드 16개로 심층암 파쇄기를 구매할 수 있습니다."}}
 execute if score @s ag_aug29 matches 1.. run tellraw @s {"text":"[퀘스트] 여행자","color":"white","hover_event":{"action":"show_text","value":"파밍 시간에 월드보더 네 모서리의 10블록 이내에 모두 도달하세요. 진행도는 액션바에 표시되며, 완료 시 경험치 2000과 여행자의 신발을 획득합니다."}}
 execute if score @s ag_aug28 matches 1.. run tellraw @s {"text":"[퀘스트] 김승언","color":"white","hover_event":{"action":"show_text","value":"농사 촉매 사용 후 비료 특수 상점으로 영구 전환됩니다. 감자 제련 경험치가 400% 증가합니다."}}
-execute if score @s ag_aug30 matches 1.. run tellraw @s {"text":"[퀘스트] 정글러","color":"white","hover_event":{"action":"show_text","value":"여섯 종류의 몬스터 전리품을 소모해 정글 펫을 소환하세요. 정글 펫은 파밍 시간에는 죽지 않습니다."}}
+execute if score @s ag_aug30 matches 1.. run tellraw @s {"text":"[퀘스트] 정글러","color":"white","hover_event":{"action":"show_text","value":"여섯 종류의 몬스터 전리품을 소모해 정글 펫을 소환하세요. 정글 펫은 파밍 시간에는 죽지 않으며 주인을 제외한 주변에 매초 피해를 줍니다."}}
 execute if score @s ag_aug31 matches 1.. run tellraw @s {"text":"[퀘스트] 혈당 스파이크","color":"white","hover_event":{"action":"show_text","value":"케이크와 호박파이 제작으로 완료합니다. 허기 최대 시 신속 II와 허기 I을 얻습니다."}}
 execute if score @s ag_aug32 matches 1.. run tellraw @s {"text":"[채굴] 황금 고블린","color":"aqua","hover_event":{"action":"show_text","value":"특수 금 장비 상점을 해금합니다. 경기 중 발광하며, 당신을 처치한 플레이어는 경험치 2000을 직접 획득합니다."}}
-execute if score @s ag_aug33 matches 1.. run tellraw @s {"text":"[전투] 양자역학","color":"red","hover_event":{"action":"show_text","value":"크기가 20% 감소하며 공격 피해가 2·사거리가 0.3 감소합니다."}}
+execute if score @s ag_aug33 matches 1.. run tellraw @s {"text":"[전투] 양자역학","color":"red","hover_event":{"action":"show_text","value":"크기가 20% 감소하며 사거리가 0.3 감소합니다."}}
 execute if score @s ag_aug34 matches 1.. run tellraw @s {"text":"[전투] 일반상대론","color":"red","hover_event":{"action":"show_text","value":"크기가 15% 증가하며 공격 피해가 3·사거리가 0.3 증가합니다."}}
 execute if score @s ag_aug35 matches 1.. run tellraw @s {"text":"[생존] 도주 계획","color":"yellow","hover_event":{"action":"show_text","value":"PvP 중 체력 6 이하가 되면 최초 1회, 15초간 저항 II와 신속 II를 얻습니다."}}
 execute if score @s ag_aug36 matches 1.. run tellraw @s {"text":"[생존] 로렌츠 힘","color":"yellow","hover_event":{"action":"show_text","value":"월드보더 경계 20블록 이내에서 신속 II를 얻습니다."}}

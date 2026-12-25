@@ -19,3 +19,9 @@ execute if score #encounter ag_math matches 9 run title @a title {"text":"[조�
 execute if score #encounter ag_math matches 9 run title @a subtitle {"text":"첫 선택 이후 증강 선택지가 4개로 확장됩니다.","color":"white"}
 execute if score #encounter ag_math matches 10 run title @a title {"text":"[조우자] 결정론","color":"dark_aqua"}
 execute if score #encounter ag_math matches 10 run title @a subtitle {"text":"첫 선택은 기존 방식, 이후 선택지는 1개입니다.","color":"white"}
+execute if score #encounter ag_math matches 11 run title @a title {"text":"[조우자] 연장경기","color":"gold"}
+execute if score #encounter ag_math matches 11 run title @a subtitle {"text":"자원 수집 시간이 60분으로 늘어납니다.","color":"white"}
+execute if score #encounter ag_math matches 12 run title @a title {"text":"[조우자] 무전취식","color":"green"}
+execute if score #encounter ag_math matches 12 run title @a subtitle {"text":"파밍 보급을 납품 없이 열 수 있습니다.","color":"white"}
+execute if score #encounter ag_math matches 13 run title @a title {"text":"[조우자] 박물관이 살아있다","color":"aqua"}
+execute if score #encounter ag_math matches 13 run title @a subtitle {"text":"보급 워든이 50% 확률로 AI를 가진 채 등장합니다.","color":"white"}

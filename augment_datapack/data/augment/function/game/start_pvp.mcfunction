@@ -1,4 +1,6 @@
 scoreboard players set #state ag_math 2
+function augment:field_cache/release
+scoreboard players set #field_remaining ag_math 0
 scoreboard players set #timer ag_math 0
 scoreboard players set #bnext ag_math 0
 scoreboard players set #bprog ag_math 0

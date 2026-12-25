@@ -1,19 +1,16 @@
 execute store result score #daytime ag_math run time of minecraft:overworld query minecraft:day
 scoreboard players operation #daytime ag_math %= #daylen ag_math
 scoreboard players add #timer ag_math 1
+effect give @a minecraft:night_vision 15 0 true
+scoreboard players set #jungleperiod ag_math 20
+scoreboard players operation #junglepulse ag_math = #timer ag_math
+scoreboard players operation #junglepulse ag_math %= #jungleperiod ag_math
+execute if score #junglepulse ag_math matches 0 as @e[type=minecraft:wolf,tag=augment.jungle_pet] at @s run function augment:quest/jungle_pet_damage
 scoreboard players add #xpcycle ag_math 1
 execute if score #state ag_math matches 1 run function augment:game/update_gather_bossbar
 function augment:game/prevent_ranged_weapon_drops
 kill @e[type=minecraft:villager,limit=64]
 kill @e[type=minecraft:wandering_trader,limit=64]
-execute if score #state ag_math matches 1 if score #encounter ag_math matches 2 if score #timer ag_math matches 24000 run tellraw @a [{"text":"[Augment] PvP 시작까지 10분 남았습니다.","color":"yellow"}]
-execute if score #state ag_math matches 1 if score #encounter ag_math matches 2 if score #timer ag_math matches 30000 run tellraw @a [{"text":"[Augment] PvP 시작까지 5분 남았습니다.","color":"gold"}]
-execute if score #state ag_math matches 1 if score #encounter ag_math matches 2 if score #timer ag_math matches 32400 run tellraw @a [{"text":"[Augment] PvP 시작까지 3분 남았습니다.","color":"red"}]
-execute if score #state ag_math matches 1 if score #encounter ag_math matches 2 if score #timer ag_math matches 34800 run tellraw @a [{"text":"[Augment] PvP 시작까지 1분 남았습니다.","color":"red"}]
-execute if score #state ag_math matches 1 unless score #encounter ag_math matches 2 if score #timer ag_math matches 42000 run tellraw @a [{"text":"[Augment] PvP 시작까지 10분 남았습니다.","color":"yellow"}]
-execute if score #state ag_math matches 1 unless score #encounter ag_math matches 2 if score #timer ag_math matches 48000 run tellraw @a [{"text":"[Augment] PvP 시작까지 5분 남았습니다.","color":"gold"}]
-execute if score #state ag_math matches 1 unless score #encounter ag_math matches 2 if score #timer ag_math matches 50400 run tellraw @a [{"text":"[Augment] PvP 시작까지 3분 남았습니다.","color":"red"}]
-execute if score #state ag_math matches 1 unless score #encounter ag_math matches 2 if score #timer ag_math matches 52800 run tellraw @a [{"text":"[Augment] PvP 시작까지 1분 남았습니다.","color":"red"}]
 execute if score #state ag_math matches 1..2 if score #encounter ag_math matches 3 run function augment:game/enforce_disarmed
 execute if score #state ag_math matches 1 run function augment:game/gather_tick
 execute as @a[scores={ag_alive=1}] if score #state ag_math matches 2 if score @s ag_deaths = @s ag_dseen run function augment:player/record_last_position

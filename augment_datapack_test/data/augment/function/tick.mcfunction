@@ -15,6 +15,7 @@ execute if score #pause ag_math matches 1 run effect give @a minecraft:slowness 
 execute if score #pause ag_math matches 1 run effect give @a minecraft:mining_fatigue 2 255 true
 execute if score #pause ag_math matches 1 run effect give @a minecraft:weakness 2 255 true
 execute if score #pause ag_math matches 1 run return fail
+function augment:field_cache/tick
 execute if score #state ag_math matches 0 as @a[name=!pbd160204,gamemode=!adventure] run gamemode adventure @s
 execute if score #state ag_math matches 0 run team join augment_lobby @a
 execute if score #state ag_math matches 0 run effect give @a minecraft:saturation 2 0 true

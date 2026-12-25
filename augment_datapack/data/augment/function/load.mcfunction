@@ -9,6 +9,8 @@ execute unless data storage augment:runtime production_init_v1 run function augm
 team add augment_lobby
 team modify augment_lobby friendlyFire false
 scoreboard objectives add ag_mwait dummy
+scoreboard objectives add ag_fieldkey dummy
+scoreboard objectives add ag_fieldpay trigger
 scoreboard objectives add ag_advwait dummy
 scoreboard objectives add ag_onecotime dummy
 scoreboard objectives add ag_ginvuln dummy
@@ -128,6 +130,7 @@ scoreboard objectives add ag_contractcursor dummy
 scoreboard objectives add ag_contractbonus dummy
 scoreboard objectives add ag_bonusgrant dummy
 scoreboard objectives add ag_supplyhp dummy
+scoreboard objectives add ag_supplyid dummy
 scoreboard objectives add ag_normalleft dummy
 scoreboard objectives add ag_c4 dummy
 scoreboard objectives add ag_fishfake4 dummy
@@ -136,7 +139,6 @@ scoreboard objectives add ag_bluebfix dummy
 execute as @a[scores={ag_aug12=1..,ag_bluebfix=..0}] run function augment:migrate_blueblind_category
 scoreboard players set @a[scores={ag_contractdone=1..}] ag_contractclear 0
 bossbar add augment:gather_time {"text":"파밍 시간","color":"green"}
-bossbar set augment:gather_time max 54000
 bossbar set augment:gather_time color green
 bossbar set augment:gather_time visible false
 bossbar add augment:supply_time {"text":"다음 보급까지","color":"aqua"}
@@ -168,6 +170,7 @@ scoreboard players set #thirty ag_math 300
 scoreboard players set #xpamount ag_math 55
 scoreboard players add #encounter ag_math 0
 execute unless score #gatherduration ag_math matches 1.. run scoreboard players set #gatherduration ag_math 54000
+execute store result bossbar augment:gather_time max run scoreboard players get #gatherduration ag_math
 scoreboard players add #supplyremaining ag_math 0
 scoreboard players set #xpmult ag_math 115
 scoreboard players set #hundred ag_math 100

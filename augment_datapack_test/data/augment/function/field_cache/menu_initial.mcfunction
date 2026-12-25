@@ -1,0 +1,3 @@
+tellraw @s {"text":"[최초 보급] 제출할 재료 하나를 선택하세요. (희귀 보상 없음)","color":"gold"}
+tellraw @s [{"text":"[석탄 6개]","color":"yellow","click_event":{"action":"run_command","command":"/trigger ag_fieldpay set 1"}},{"text":" "},{"text":"[상자 8개]","color":"yellow","click_event":{"action":"run_command","command":"/trigger ag_fieldpay set 2"}},{"text":" "},{"text":"[익히지 않은 돼지고기 3개]","color":"yellow","click_event":{"action":"run_command","command":"/trigger ag_fieldpay set 3"}}]
+tellraw @s [{"text":"[익히지 않은 소고기 3개]","color":"yellow","click_event":{"action":"run_command","command":"/trigger ag_fieldpay set 4"}},{"text":" "},{"text":"[구리 원석 6개]","color":"yellow","click_event":{"action":"run_command","command":"/trigger ag_fieldpay set 5"}}]
